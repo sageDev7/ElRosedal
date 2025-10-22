@@ -66,8 +66,8 @@
         }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            0%, 100% { transform: translateY(4px); }
+            50%      { transform: translateY(-1px); }
         }
 
         .logo-text h1 {
@@ -876,6 +876,24 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* Ocultrar botón "Comprar" en pantallas pequeñas */
+        @media (max-width: 768px) {
+            .nav-actions .shop-btn {
+                display: none;
+            }
+
+            .nav-actions {
+                gap: 0.5rem; /* separa un poco el icono del borde */
+            }
+
+            .theme-toggle {
+                margin-right: 0; /* evita espacio sobrante del botón oculto */
+            }
+        }
+
+        
+
     </style>
 </head>
 <body>
@@ -890,8 +908,7 @@
                     <img src="./logo.png" alt="">
                 </div>
                 <div class="logo-text">
-                    <h1>Rosedal</h1>
-                    <p>Arreglos florales</p>
+                    <h1>El Rosedal</h1>
                 </div>
             </div>
             <ul class="nav-links">
