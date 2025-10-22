@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <title>El Rosedal - Arreglos florales</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: #fdfbf7;
+            color: #3d5a3a;
+            line-height: 1.6;
+        }
+
+        body.dark-mode {
+            background-color: #1a2118;
+            color: #d4e8d2;
+        }
+
+        /* HEADER FRESCO */
+        header {
+            background: linear-gradient(to bottom, #ffffff, #f9f5f0);
+            box-shadow: 0 2px 15px rgba(125, 158, 123, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        body.dark-mode header {
+            background: linear-gradient(to bottom, #2d3a2b, #1a2118);
+        }
+
+        .header-top {
+            background: linear-gradient(90deg, #7d9e7b 0%, #a8c5a6 100%);
+            padding: 0.6rem 0;
+            text-align: center;
+            color: white;
+            font-size: 0.85rem;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-flower {
+            font-size: 3rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #7d9e7b, #a8c5a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Georgia', serif;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: #8b9d89;
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3d5a3a;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        body.dark-mode .nav-links a {
+            color: #d4e8d2;
+        }
+
+        .nav-links a:hover {
+            color: #7d9e7b;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #d4e8d2;
+            background: #f9f5f0;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: #7d9e7b;
+        }
+
+        .theme-toggle:hover {
+            border-color: #7d9e7b;
+            color: #7d9e7b;
+            transform: rotate(180deg);
+        }
+
+        .theme-toggle .light {
+            display: none;
+        }
+
+        body:not(.dark-mode) .theme-toggle .dark {
+            display: none;
+        }
+
+        body:not(.dark-mode) .theme-toggle .light {
+            display: block;
+        }
+
+        body.dark-mode .theme-toggle {
+            background: #3d5a3a;
+            border-color: #7d9e7b;
+            color: #a8c5a6;
+        }
+
+
+        body.dark-mode .theme-btn {
+            background: #3d5a3a;
+        }
+
+        .shop-btn {
+            background: linear-gradient(135deg, #7d9e7b, #a8c5a6);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .shop-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(125, 158, 123, 0.3);
+        }
+
+        /* HERO FLORAL */
+        .hero {
+            background: linear-gradient(135deg, rgba(125, 158, 123, 0.9), rgba(168, 197, 166, 0.85)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><radialGradient id="g1"><stop offset="0%" style="stop-color:%23fff;stop-opacity:0.1"/><stop offset="100%" style="stop-color:%23fff;stop-opacity:0"/></radialGradient></defs><rect fill="%237d9e7b" width="1200" height="600"/><circle cx="200" cy="100" r="80" fill="url(%23g1)"/><circle cx="400" cy="400" r="100" fill="url(%23g1)"/><circle cx="900" cy="200" r="120" fill="url(%23g1)"/><circle cx="1100" cy="500" r="90" fill="url(%23g1)"/><path d="M 0 300 Q 300 250 600 300 T 1200 300" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            font-family: 'Georgia', serif;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .hero-btn {
+            background: white;
+            color: #7d9e7b;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.4);
+        }
+
+        /* CARRUSEL DE OFERTAS */
+        .carousel-section {
+            background: white;
+            padding: 0;
+            overflow: hidden;
+            border-top: 3px solid #7d9e7b;
+            border-bottom: 3px solid #7d9e7b;
+        }
+
+        body.dark-mode .carousel-section {
+            background: #2d3a2b;
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .carousel-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .carousel-content h3 {
+            font-size: 2.5rem;
+            color: #7d9e7b;
+            margin-bottom: 1rem;
+            font-family: 'Georgia', serif;
+        }
+
+        body.dark-mode .carousel-content h3 {
+            color: #a8c5a6;
+        }
+
+        .carousel-badge {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fb7);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .carousel-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #5a7358;
+            line-height: 1.8;
+        }
+
+        body.dark-mode .carousel-content p {
+            color: #b8d4b6;
+        }
+
+        .carousel-btn {
+            background: linear-gradient(135deg, #7d9e7b, #a8c5a6);
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .carousel-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(125, 158, 123, 0.4);
+        }
+
+        .carousel-visual {
+            background: linear-gradient(135deg, #f0f8f0, #e8f5e8);
+            border-radius: 20px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+        }
+
+        .carousel-visual {
+            overflow: hidden;      /* recorta cualquier parte de la imagen que se salga del recuadro */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-visual img {
+            width: 100%;           /* ocupa todo el ancho del contenedor */
+            height: 100%;          /* ocupa toda la altura del contenedor */
+            object-fit: cover;     /* mantiene proporciones y rellena el espacio */
+            border-radius: 20px;   /* coincide con el borde del box verde */
+        }
+
+
+        body.dark-mode .carousel-visual {
+            background: linear-gradient(135deg, #3d5a3a, #2d4a2b);
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .carousel-nav {
+            background: #e8f5e8;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            color: #7d9e7b;
+        }
+
+        body.dark-mode .carousel-nav {
+            background: #3d5a3a;
+            color: #a8c5a6;
+        }
+
+        .carousel-nav:hover {
+            background: #7d9e7b;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #d4e8d2;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: #7d9e7b;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* SECCIONES */
+        .section {
+            padding: 5rem 2rem;
+        }
+
+        .section-light {
+            background-color: #fdfbf7;
+        }
+
+        body.dark-mode .section-light {
+            background-color: #1a2118;
+        }
+
+        .section-green {
+            background: linear-gradient(to bottom, #f0f8f0, #fdfbf7);
+        }
+
+        body.dark-mode .section-green {
+            background: linear-gradient(to bottom, #2d3a2b, #1a2118);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-family: 'Georgia', serif;
+            color: #3d5a3a;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        body.dark-mode .section-title {
+            color: #d4e8d2;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #8b9d89;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+
+        /* CATEGORÍAS - GRID COLORIDO */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;           /* recorta el contenido sobrante */
+            border-radius: 20px;
+        }
+
+            /* Las imágenes se adaptan al contenedor */
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;          /* llena el espacio sin deformarse */
+            display: block;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(125, 158, 123, 0.15);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        body.dark-mode .category-card {
+            background: #2d3a2b;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(125, 158, 123, 0.25);
+        }
+
+        .category-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-image.roses {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fb7);
+        }
+
+        .category-image.bouquets {
+            background: linear-gradient(135deg, #ffd93d, #ffed4e);
+        }
+
+        .category-image.plants {
+            background: linear-gradient(135deg, #51cf66, #69db7c);
+        }
+
+        .category-image.events {
+            background: linear-gradient(135deg, #a78bfa, #c4b5fd);
+        }
+
+        .category-image.gifts {
+            background: linear-gradient(135deg, #ff8787, #ffa5a5);
+        }
+
+        .category-image.corporative {
+            background: linear-gradient(135deg, #4ecdc4, #6ee7de);
+        }
+
+        .category-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .category-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #3d5a3a;
+            font-weight: 700;
+        }
+
+        body.dark-mode .category-info h3 {
+            color: #d4e8d2;
+        }
+
+        .category-info p {
+            color: #8b9d89;
+            font-size: 0.9rem;
+        }
+
+        /* PRODUCTOS - TARJETAS CON PRECIO */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(125, 158, 123, 0.15);
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .product-card {
+            background: #2d3a2b;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(125, 158, 123, 0.25);
+        }
+
+        .product-image {
+            height: 280px;
+            background: linear-gradient(135deg, #f0f8f0, #e8f5e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ff6b9d;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            color: #3d5a3a;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        body.dark-mode .product-name {
+            color: #d4e8d2;
+        }
+
+        .product-description {
+            color: #8b9d89;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #e8f5e8;
+        }
+
+        body.dark-mode .product-footer {
+            border-top-color: #3d5a3a;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color: #7d9e7b;
+            font-weight: 700;
+        }
+
+        .product-btn {
+            background: linear-gradient(135deg, #7d9e7b, #a8c5a6);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .product-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* SERVICIOS - ICONOS GRANDES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .service-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .service-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #f0f8f0, #e8f5e8);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 3px solid #7d9e7b;
+        }
+
+        body.dark-mode .service-icon {
+            background: linear-gradient(135deg, #3d5a3a, #2d4a2b);
+        }
+
+        .service-item h3 {
+            font-size: 1.4rem;
+            color: #3d5a3a;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        body.dark-mode .service-item h3 {
+            color: #d4e8d2;
+        }
+
+        .service-item p {
+            color: #8b9d89;
+            line-height: 1.7;
+        }
+
+        /* CONTACTO */
+        .contact-section {
+            background: linear-gradient(135deg, #7d9e7b, #a8c5a6);
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Georgia', serif;
+        }
+
+        .contact-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+        }
+
+        .whatsapp-large {
+            background: white;
+            color: #7d9e7b;
+            padding: 1.2rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .whatsapp-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+        }
+
+        .contact-visual {
+            text-align: center;
+            font-size: 12rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #3d5a3a;
+            color: rgba(255,255,255,0.9);
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.6rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #a8c5a6;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .product-image {
+            height: 280px;
+            position: relative;
+            overflow: hidden; /* recorta si la imagen se pasa del cuadro */
+            border-radius: 20px;
+            background: linear-gradient(135deg, #f0f8f0, #e8f5e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* llena el espacio sin deformarse */
+            display: block;
+        }
+
+        /* En modo oscuro */
+        body.dark-mode .product-image {
+            background: linear-gradient(135deg, #3d5a3a, #2d4a2b);
+        }
+
+        .service-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #f0f8f0, #e8f5e8);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #7d9e7b;
+        }
+
+        .service-icon .material-symbols-outlined {
+            font-size: 3rem;
+            color: #7d9e7b;
+        }
+
+        body.dark-mode .service-icon {
+            background: linear-gradient(135deg, #3d5a3a, #2d4a2b);
+        }
+
+        body.dark-mode .service-icon .material-symbols-outlined {
+            color: #a8c5a6;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .contact-icon .material-symbols-outlined {
+            font-size: 2rem;
+            color: white;
+        }
+
+        body.dark-mode .contact-icon {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode .contact-icon .material-symbols-outlined {
+            color: #d4e8d2;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .carousel-item {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-top">
+        Envíos a todo el país   |   Pedidos: +54 11 3333-4444   |   Flores frescas todos los días
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo-area">
+                <div class="logo-flower">
+                    <img src="./logo.png" alt="">
+                </div>
+                <div class="logo-text">
+                    <h1>El Rosedal</h1>
+                    <p>Arreglos florales</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#categorias">Categorías</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeBtn">
+                    <span class="material-symbols-outlined dark">light_mode</span>
+                    <span class="material-symbols-outlined light">dark_mode</span>
+                </button>
+                <a href="#" class="shop-btn" onclick="comprarWhatsApp(); return false;">Comprar</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h2>Flores que Transmiten Amor</h2>
+        <p>Arreglos florales únicos para cada ocasión especial</p>
+        <a href="#productos" class="hero-btn">Ver Catálogo</a>
+    </section>
+
+    <!-- CARRUSEL DE OFERTAS -->
+    <section class="carousel-section">
+        <div class="carousel-container">
+            <div class="carousel-wrapper">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Slide 1 -->
+                    <div class="carousel-item">
+                        <div class="carousel-content">
+                            <div class="carousel-badge">Oferta Especial</div>
+                            <h3>20% OFF en Ramos de Rosas</h3>
+                            <p>Aprovechá esta semana nuestra promoción especial en todos los ramos de rosas rojas, rosadas y blancas. Ideales para regalar amor.</p>
+                            <a href="#" class="carousel-btn" onclick="consultarOferta('Ramos de Rosas - 20% OFF'); return false;">Consultar Oferta</a>
+                        </div>
+                        <div class="carousel-visual">
+                            <img src="./ramo-rosas.jpg" alt="ramo-rosas">
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <div class="carousel-content">
+                            <div class="carousel-badge">Nuevo</div>
+                            <h3>Plantas Suculentas</h3>
+                            <p>Llegaron nuestras nuevas suculentas decorativas. Perfectas para regalar, fáciles de cuidar y súper trendy para cualquier ambiente.</p>
+                            <a href="#" class="carousel-btn" onclick="consultarOferta('Plantas Suculentas'); return false;">Ver Colección</a>
+                        </div>
+                        <div class="carousel-visual">
+                            <img src="./suculentas.jpg" alt="suculentas">
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="carousel-item">
+                        <div class="carousel-content">
+                            <div class="carousel-badge">Servicios</div>
+                            <h3>Suscripción de Flores Semanales</h3>
+                            <p>Recibí flores frescas todas las semanas en tu casa u oficina. Diferentes variedades cada entrega. ¡Tu hogar siempre florecido!</p>
+                            <a href="#" class="carousel-btn" onclick="consultarOferta('Suscripción Semanal'); return false;">Suscribirme</a>
+                        </div>
+                        <div class="carousel-visual">
+                            <img src="./ramos-flores.jpg" alt="ramos-semanales">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-controls">
+                <button class="carousel-nav" id="prevBtn">←</button>
+                <div class="carousel-dots" id="carouselDots"></div>
+                <button class="carousel-nav" id="nextBtn">→</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-light" id="categorias">
+        <div class="container">
+            <h2 class="section-title">Nuestras Categorías</h2>
+            <p class="section-subtitle">Encuentra el arreglo perfecto para cada ocasión</p>
+            
+            <div class="categories-grid">
+                <a href="#productos" class="category-card">
+                    <div class="category-image roses">
+                        <img src="./rosas.jpg" alt="rosas">
+                    </div>
+                    <div class="category-info">
+                        <h3>Rosas</h3>
+                        <p>Clásicas y elegantes</p>
+                    </div>
+                </a>
+
+                <a href="#productos" class="category-card">
+                    <div class="category-image bouquets">
+                        <img src="ramos.jpg" alt="ramos">
+                    </div>
+                    <div class="category-info">
+                        <h3>Ramos</h3>
+                        <p>Arreglos personalizados</p>
+                    </div>
+                </a>
+
+                <a href="#productos" class="category-card">
+                    <div class="category-image plants">
+                        <img src="./plantas.jpg" alt="plantas">
+                    </div>
+                    <div class="category-info">
+                        <h3>Plantas</h3>
+                        <p>Verde para tu hogar</p>
+                    </div>
+                </a>
+
+                <a href="#productos" class="category-card">
+                    <div class="category-image events">
+                        <img src="./ramo-boda.jpg" alt="ramo-boda">
+                    </div>
+                    <div class="category-info">
+                        <h3>Eventos</h3>
+                        <p>Bodas y celebraciones</p>
+                    </div>
+                </a>
+
+                <a href="#productos" class="category-card">
+                    <div class="category-image gifts">
+                        <img src="box.jpg" alt="box">
+                    </div>
+                    <div class="category-info">
+                        <h3>Regalos</h3>
+                        <p>Boxes y combos</p>
+                    </div>
+                </a>
+
+                <a href="#productos" class="category-card">
+                    <div class="category-image corporative">
+                        <img src="corporativo.jpg" alt="corporativo">
+                    </div>
+                    <div class="category-info">
+                        <h3>Corporativo</h3>
+                        <p>Para empresas</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-green" id="productos">
+        <div class="container">
+            <h2 class="section-title">Productos Destacados</h2>
+            <p class="section-subtitle">Nuestras creaciones más populares</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Más Vendido</div>
+                        <img src="ramoDeRosas.jpg" alt="rosas">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Ramo de 12 Rosas Rojas</h3>
+                        <p class="product-description">Clásico ramo de rosas rojas frescas con follaje verde y envoltura elegante.</p>
+                        <div class="product-footer">
+                            <div class="product-price">$12.000</div>
+                            <a href="#" class="product-btn" onclick="consultarProducto('Ramo de 12 Rosas Rojas', 12000); return false;">Pedir</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="ramoPrimavera.jpg" alt="primavera">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Ramo Amarillo de Primavera</h3>
+                        <p class="product-description">Mezcla colorida de flores de estación: gerberas, margaritas, liliums y girasoles</p>
+                        <div class="product-footer">
+                            <div class="product-price">$9.500</div>
+                            <a href="#" class="product-btn" onclick="consultarProducto('Ramo Primavera', 9500); return false;">Pedir</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Nuevo</div>
+                        <img src="suculentas3.jpg" alt="suculentasDec">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Suculentas Decorativas</h3>
+                        <p class="product-description">Set de 3 suculentas en macetas de cerámica. Perfectas para decorar.</p>
+                        <div class="product-footer">
+                            <div class="product-price">$6.500</div>
+                            <a href="#" class="product-btn" onclick="consultarProducto('Suculentas Decorativas', 6500); return false;">Pedir</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="orquidea.jpg" alt="orquidea">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Orquídeas Premium</h3>
+                        <p class="product-description">Orquídea Phalaenopsis en maceta decorativa. Colores variados.</p>
+                        <div class="product-footer">
+                            <div class="product-price">$8.900</div>
+                            <a href="#" class="product-btn" onclick="consultarProducto('Orquídeas Premium', 8900); return false;">Pedir</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="boxchoco.jpg" alt="boxchoco">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Box Floral + Chocolates</h3>
+                        <p class="product-description">Caja con flores mixtas, chocolates premium y tarjeta personalizada.</p>
+                        <div class="product-footer">
+                            <div class="product-price">$15.500</div>
+                            <a href="#" class="product-btn" onclick="consultarProducto('Box Floral + Chocolates', 15500); return false;">Pedir</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Premium</div>
+                        <img src="luxury.jpg" alt="luxury">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Arreglo Luxury</h3>
+                        <p class="product-description">Arreglo premium con rosas importadas, liliums y follaje exótico.</p>
+                        <div class="product-footer">
+                            <div class="product-price">$22.000</div>
+                            <a href="#" class="product-btn" onclick="consultarProducto('Arreglo Luxury', 22000); return false;">Pedir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-light" id="servicios">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <p class="section-subtitle">Mucho más que flores</p>
+
+            <div class="services-grid">
+            <div class="service-item">
+                <div class="service-icon">
+                <span class="material-symbols-outlined">local_shipping</span>
+                </div>
+                <h3>Envío a Domicilio</h3>
+                <p>Enviamos tus flores frescas el mismo día a cualquier punto de la ciudad. Envíos express disponibles.</p>
+            </div>
+
+            <div class="service-item">
+                <div class="service-icon">
+                <span class="material-symbols-outlined">church</span>
+                </div>
+                <h3>Eventos Especiales</h3>
+                <p>Diseño floral para bodas, cumpleaños, aniversarios y todo tipo de celebraciones importantes.</p>
+            </div>
+
+            <div class="service-item">
+                <div class="service-icon">
+                <span class="material-symbols-outlined">business_center</span>
+                </div>
+                <h3>Servicios Corporativos</h3>
+                <p>Arreglos florales para oficinas, eventos empresariales y regalos corporativos personalizados.</p>
+            </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section contact-section" id="contacto">
+        <div class="container">
+            <div class="contact-grid">
+            <div class="contact-content">
+                <h2>¿Querés Hacer un Pedido?</h2>
+
+                <div class="contact-items">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                    <span class="material-symbols-outlined">location_on</span>
+                    </div>
+                    <div>
+                    <strong>Dirección</strong><br>
+                    Av. Santa Fe 3200, Buenos Aires
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                    <span class="material-symbols-outlined">call</span>
+                    </div>
+                    <div>
+                    <strong>Teléfono</strong><br>
+                    +54 11 3333-4444
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                    <span class="material-symbols-outlined">schedule</span>
+                    </div>
+                    <div>
+                    <strong>Horarios</strong><br>
+                    Lun a Sáb: 9:00 - 20:00 | Dom: 10:00 - 14:00
+                    </div>
+                </div>
+                </div>
+
+                <a href="#" class="whatsapp-large" onclick="comprarWhatsApp(); return false;">Pedir por WhatsApp</a>
+            </div>
+
+            <div class="contact-visual">
+                <span class="material-symbols-outlined" style="font-size: 12rem;">local_florist</span>
+            </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>El Rosedal</h3>
+                <p>Tu florería de confianza desde 2015. Flores frescas y arreglos únicos para cada ocasión especial.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Categorías</h3>
+                <a href="#categorias">Rosas</a>
+                <a href="#categorias">Ramos</a>
+                <a href="#categorias">Plantas</a>
+                <a href="#categorias">Eventos</a>
+            </div>
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <a href="#servicios">Envíos</a>
+                <a href="#servicios">Eventos</a>
+                <a href="#servicios">Corporativo</a>
+                <a href="#servicios">Suscripciones</a>
+            </div>
+            <div class="footer-section">
+                <h3>Redes Sociales</h3>
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">Pinterest</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 El Rosedal. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // WHATSAPP
+        const WHATSAPP_NUMBER = '5491133334444'; // ⚠️ CAMBIAR
+
+        function comprarWhatsApp() {
+            let message = '*PEDIDO - EL ROSEDAL*\n\n';
+            message += 'Hola, me gustaría hacer un pedido de flores.\n\n';
+            message += '*Datos del pedido:*\n';
+            message += '- Producto:\n';
+            message += '- Cantidad:\n';
+            message += '- Fecha de entrega:\n';
+            message += '- Dirección:\n';
+            message += '- Mensaje para la tarjeta:\n';
+            message += '- Forma de pago:';
+            
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function consultarProducto(producto, precio) {
+            let message = '*CONSULTA DE PRODUCTO - EL ROSEDAL*\n\n';
+            message += `Producto: *${producto}*\n`;
+            message += `Precio: ${precio.toLocaleString('es-AR')}\n\n`;
+            message += 'Me gustaría hacer un pedido:\n\n';
+            message += '*Datos de entrega:*\n';
+            message += '- Nombre del destinatario:\n';
+            message += '- Dirección:\n';
+            message += '- Fecha de entrega:\n';
+            message += '- Horario preferido:\n';
+            message += '- Mensaje para tarjeta:';
+            
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function consultarOferta(oferta) {
+            let message = '*CONSULTA DE OFERTA - EL ROSEDAL*\n\n';
+            message += `Oferta: *${oferta}*\n\n`;
+            message += 'Me interesa esta promoción.\n\n';
+            message += '¿Podrían darme más detalles?\n';
+            message += '- ¿Qué productos incluye?\n';
+            message += '- ¿Hasta cuándo es válida?\n';
+            message += '- ¿Tienen disponibilidad para hoy?';
+            
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // CARRUSEL
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-item');
+        const totalSlides = slides.length;
+        const track = document.getElementById('carouselTrack');
+        const dotsContainer = document.getElementById('carouselDots');
+
+        // Crear dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateCarousel() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Actualizar dots
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', nextSlide);
+        document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+        // Auto-play
+        setInterval(nextSlide, 5000);
+
+        // MODO OSCURO
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+
+        // SMOOTH SCROLL
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href.length > 1 && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        const cbody = document.body;
+
+        // Mantener preferencia guardada
+        if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-mode');
+        }
+
+        // Al hacer clic, alternar modo
+        themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        if (body.classList.contains('dark-mode')) {
+            localStorage.setItem('theme', 'dark');
+        } else {
+            localStorage.setItem('theme', 'light');
+        }
+        });
+    </script>
+</body>
+</html>
